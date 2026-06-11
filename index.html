@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>30 kunlik Dasturchi Challenge | Intervyu tayyorgarligi</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header / Progress */
+    .header {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .sub {
+      color: #334155;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .progress-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .day-badge {
+      background: #1e293b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar-container {
+      flex: 2;
+      min-width: 150px;
+      background: #e2e8f0;
+      border-radius: 40px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #3b82f6, #a855f7);
+      width: 0%;
+      height: 100%;
+      border-radius: 40px;
+      transition: width 0.3s ease;
+    }
+
+    .streak-box {
+      background: #eef2ff;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e40af;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    button {
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 1.3rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      color: #1f2937;
+    }
+
+    button.primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+      box-shadow: 0 2px 6px rgba(37,99,235,0.2);
+    }
+
+    button.primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    button:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    /* Cards & questions */
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+      border: 1px solid #e9eef3;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topic-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    .question-item {
+      background: #f8fafc;
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .question-text {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .answer-btn {
+      background: none;
+      border: 1px dashed #94a3b8;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      box-shadow: none;
+    }
+
+    .answer-content {
+      background: #eef2ff;
+      border-radius: 1rem;
+      padding: 0.9rem;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: #0f172a;
+      border: 1px solid #cbdff2;
+    }
+
+    .coding-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 1rem;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .rate-buttons {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .rate-btn {
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      background: white;
+      border: 1px solid #cbd5e1;
+    }
+
+    .rate-btn.selected-1 { background: #fee2e2; border-color: #ef4444; color:#b91c1c; }
+    .rate-btn.selected-2 { background: #ffedd5; border-color: #f59e0b; color:#b45309; }
+    .rate-btn.selected-3 { background: #dcfce7; border-color: #22c55e; color:#15803d; }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: #475569;
+      font-size: 0.8rem;
+    }
+    .info-message {
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="app"></div>
+
+<script>
+  // --------------------------------------------------------------
+  // 30 KUNLIK MUKAMMAL SAVOLLAR (HTML, CSS, JS, React, masalalar)
+  // --------------------------------------------------------------
+  const generateFullDayData = (day) => {
+    // Mavzular va taglar
+    const themes = [
+      "HTML Semantic & Structure", "CSS Box Model & Selectors", "Flexbox - mukammal layout",
+      "CSS Grid tarmoq", "Responsive dizayn (Media Queries)", "JavaScript asoslari (var/let/const)",
+      "Funksiyalar va Closure", "Array metodlari (map, filter, reduce)", "Object va Prototypes",
+      "DOM va Eventlar", "ES6+ (Destructuring, Spread)", "Promise va Async/Await",
+      "Fetch API va Xatoliklar", "React ga kirish (JSX, komponentlar)", "Props va State",
+      "useEffect & Lifecycle", "Formalar va Controlled Components", "Conditional rendering & list",
+      "Context API (Theme)", "React Router asoslari", "React.memo & useCallback",
+      "Custom Hooks", "Kompozitsiya va Modal", "LocalStorage & Web API",
+      "Performance optimallashtirish", "TypeScript asoslari", "REST API va JWT",
+      "Tailwind CSS", "Mock intervyu – JavaScript", "Yakuniy loyiha va tavsiyalar"
+    ];
+    const tags = ["HTML","CSS","CSS","CSS","CSS","JS","JS","JS","JS","JS","JS","JS","JS","React","React","React","React","React","React","React","React","React","React","JS","React","JS","JS","CSS","JS","React"];
+    const theme = themes[day-1];
+    const tag = tags[day-1];
+    
+    // Har bir kun uchun 3-4 ta nazariy savol + 1 kod masalasi
+    const questionBank = {
+      1: [
+        {q: "HTML5 da DOCTYPE nima va nima uchun muhim?", a: "<!DOCTYPE html> brauzerga HTML5 standartida ishlashni aytadi, quirks rejimdan saqlaydi."},
+        {q: "Semantik elementlarga misollar keltiring (header, article, section...)", a: "<header>, <nav>, <main>, <article>, <section>, <aside>, <footer> – SEO va accessibility yaxshilanadi."},
+        {q: "`data-*` atributlari qanday ishlatiladi?", a: "Elementga maxsus ma'lumot saqlash uchun. JS da `element.dataset.key` orqali o'qiladi."},
+        {q: "Masala: HTML5 video elementini to‘g‘ri qo‘shing va uning boshqaruv tugmalarini yoqing.", a: "<video controls width='320'><source src='movie.mp4' type='video/mp4'></video>"}
+      ],
+      2: [
+        {q: "Box model: margin, border, padding, content farqi", a: "Content – asos, padding – ichki, border – ramka, margin – tashqi bo'shliq. box-sizing: border-box; hisobni osonlashtiradi."},
+        {q: "CSS spetsifikligi (specificity) qanday ishlaydi?", a: "Inline > ID > Class/Attribute > Element. Qancha vaznli bo'lsa shuncha ustunlik."},
+        {q: "Position: relative, absolute, fixed farqlari", a: "relative – o‘ziga nisbatan, absolute – eng yaqin positioned elementga, fixed – viewportga."},
+        {q: "Masala: 3 ta kartani box model bilan yasang (padding, margin, shadow)", a: ".card { margin: 16px; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }"}
+      ],
+      3: [
+        {q: "Flexbox da justify-content va align-items farqi", a: "justify-content – asosiy o‘q bo‘ylab, align-items – kesishgan o‘q."},
+        {q: "flex-grow, flex-shrink, flex-basis nima?", a: "grow – bo'sh joyni olish, shrink – kichrayish, basis – asosiy o‘lcham."},
+        {q: "Qanday qilib flex yordamida elementni markazlashtirish mumkin?", a: "display: flex; justify-content: center; align-items: center;"},
+        {q: "Masala: Flex yordamida navbar (logo, menyu, tugma) tuzing", a: ".navbar { display: flex; justify-content: space-between; align-items: center; }"}
+      ],
+      4: [
+        {q: "CSS Grid da grid-template-columns va fr birligi", a: "fr – bo'sh joyning ulushi. Masalan: 1fr 2fr – nisbat."},
+        {q: "grid-area va grid-template-areas", a: "Named areas yordamida vizual layout yaratish."},
+        {q: "Grid vs Flexbox qachon ishlatiladi?", a: "Grid – asosiy layout, Flex – kichik komponentlar."},
+        {q: "Masala: 3x3 galereya grid bilan yarating", a: "display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;"}
+      ],
+      5: [
+        {q: "Responsive dizayn prinsiplari (mobile first)", a: "Kichik ekrandan boshlab, media queries orqali kengaytirish."},
+        {q: "Viewport meta tegi vazifasi", a: "Brauzer o‘lchamini boshqarish, responsive uchun muhim."},
+        {q: "Media query sintaksisi: breakpointlar", a: "@media (max-width: 768px) { ... }"},
+        {q: "Masala: Mobil uchun 1 ustun, tablet 2, desktop 4 ustunli grid yarating", a: "grid-template-columns: repeat(auto-fit, minmax(250px,1fr));"}
+      ],
+      6: [
+        {q: "var, let, const farqi?", a: "var function-scoped, let/const block-scoped. const qayta o‘zlashtirilmaydi."},
+        {q: "Primitive va Reference turlar", a: "Primitive: string, number, boolean, null, undefined; Reference: object, array."},
+        {q: "Type coercion va == vs ===", a: "== tipni o‘zgartiradi (coercion), === qat'iy tenglik."},
+        {q: "Masala: Factorial funksiyasini yozing", a: "const factorial = n => n <= 1 ? 1 : n * factorial(n-1);"}
+      ],
+      7: [
+        {q: "Closure nima? Misol", a: "Ichki funksiya tashqi o‘zgaruvchilarga kirish huquqiga ega."},
+        {q: "Function declaration vs expression", a: "Declaration hoisting, expression esa o‘zgaruvchiga beriladi."},
+        {q: "Arrow funksiyalarining this xususiyati", a: "O‘z this bog‘lamaydi, leksik this oladi."},
+        {q: "Masala: Counter yasang (closure orqali)", a: "function createCounter() { let c=0; return () => ++c; }"}
+      ],
+      8: [
+        {q: "map(), filter(), reduce() vazifalari", a: "map – yangi massiv, filter – shart asosida, reduce – bitta qiymatga keltirish."},
+        {q: "forEach va map farqi", a: "forEach yangi massiv qaytarmaydi, map qaytaradi."},
+        {q: "Spread operator (...) qanday ishlaydi", a: "Massiv yoki obyekt nusxalash, birlashtirish."},
+        {q: "Masala: [1,2,3,4] dan juft sonlarni filter qilib, 2x map qiling", a: "arr.filter(n=>n%2===0).map(n=>n*2)"}
+      ],
+      9: [
+        {q: "Object.keys, values, entries", a: "keys – kalitlar, values – qiymatlar, entries – [key,value] juftligi."},
+        {q: "this konteksti obyektlarda", a: "this – usul chaqirilgan obyektni ko‘rsatadi."},
+        {q: "Prototypal inheritance", a: "Har bir obyekt prototip orqali meros oladi."},
+        {q: "Masala: Person obyektini yarating va meros qilib Student yarating", a: "function Student(name) { Person.call(this,name); }"}
+      ],
+      10: [
+        {q: "DOM elementlarini tanlash usullari", a: "getElementById, querySelector, querySelectorAll."},
+        {q: "Event bubbling va capturing", a: "Bubbling – ichki => tashqi, capturing – tashqi => ichki."},
+        {q: "Event delegation", a: "Ota elementga event listener qo‘yib, yangi elementlarda ham ishlaydi."},
+        {q: "Masala: To-do list (qo‘shish, o‘chirish) DOM da yasang", a: "createElement, addEventListener bilan."}
+      ],
+      11: [
+        {q: "Destructuring assignment", a: "const {name, age} = person; const [first, second] = array;"},
+        {q: "Template literals va tagged templates", a: "`string ${expression}` ko‘p qatorli va qulay."},
+        {q: "Default parameters, rest parameters", a: "function f(a = 1, ...args) {}"},
+        {q: "Masala: Ikki obyektni destructuring yordamida birlashtiring", a: "const merged = {...obj1, ...obj2};"}
+      ],
+      12: [
+        {q: "Promise states: pending, fulfilled, rejected", a: "Asinxron operatsiya natijasida then/catch bilan ishlanadi."},
+        {q: "Async/await afzalliklari", a: "Sinxron ko‘rinishda yozish, try-catch bilan xato tutish oson."},
+        {q: "Promise.all va Promise.race", a: "All – barcha bajarilsa, race – birinchi tugagan."},
+        {q: "Masala: 2 soniyadan keyin 'Salom' qaytaradigan async funksiya", a: "const wait = () => new Promise(r => setTimeout(()=>r('Salom'),2000));"}
+      ],
+      13: [
+        {q: "Fetch API yordamida GET so'rov", a: "fetch(url).then(res=>res.json()).then(data=>{})"},
+        {q: "Xatoliklarni try-catch bilan boshqarish", a: "try {} catch(err) {} finally {}"},
+        {q: "HTTP status kodlar (200, 404, 500)", a: "200 OK, 404 Topilmadi, 500 server xatosi."},
+        {q: "Masala: JSONPlaceholder dan postlarni yuklang", a: "fetch('https://jsonplaceholder.typicode.com/posts')..."}
+      ],
+      14: [
+        {q: "React komponent turlari (function vs class)", a: "Funksional komponent + hooks hozirgi standart."},
+        {q: "JSX da JavaScript ifodalarini yozish", a: "{} qavslar ichida JS ifodasi."},
+        {q: "ReactDOM.createRoot vazifasi", a: "React 18 da root yaratish va render."},
+        {q: "Masala: Salom, {name} propsli Welcome komponent yozing", a: "const Welcome = ({name}) => <h1>Salom {name}!</h1>;"}
+      ],
+      15: [
+        {q: "Props va state farqlari", a: "Props readonly (otadan), state esa ichki ma'lumot useState bilan."},
+        {q: "useState hook ishlatish", a: "const [count, setCount] = useState(0);"},
+        {q: "State ni to‘g‘ri yangilash qoidalari", a: "setCount(prev => prev+1); funksional yangilash."},
+        {q: "Masala: Counter +1/-1 tugmalari", a: "const [c,setC]=useState(0); <button onClick={()=>setC(c+1)}>+</button>"}
+      ],
+      16: [
+        {q: "useEffect qachon ishlatiladi?", a: "Yon ta'sirlar: API so‘rovlari, DOM, obunalar."},
+        {q: "useEffect dependency array", a: "[] – faqat mount, [dep] – dep o‘zgarganda."},
+        {q: "Cleanup funksiyasi", a: "return () => {...} – unmount yoki effect qayta ishga tushishidan oldin."},
+        {q: "Masala: Komponent mount bo‘lganda console.log chiqaring", a: "useEffect(() => console.log('mounted'), []);"}
+      ],
+      17: [
+        {q: "Controlled vs uncontrolled components", a: "Controlled – React state bilan, uncontrolled – ref bilan."},
+        {q: "Form submission ni boshqarish", a: "onSubmit, preventDefault(), state dan qiymatlar."},
+        {q: "Input validatsiya", a: "Real-time yoki submit vaqtida."},
+        {q: "Masala: Ism va email kiritish formasi", a: "const [form,setForm]=useState({name:'',email:''});"}
+      ],
+      18: [
+        {q: "Conditional rendering usullari", a: "if, ternary, && operator, switch."},
+        {q: "List rendering va key atributi", a: "map() orqali, unique key (id) muhim."},
+        {q: "Fragments nima?", a: "<React.Fragment> yoki <> – qo'shimcha DOM elemantisiz guruhlash."},
+        {q: "Masala: Massivni map bilan chiqaring", a: "{items.map(item => <li key={item.id}>{item.name}</li>)}"}
+      ],
+      19: [
+        {q: "Context API (createContext, Provider, useContext)", a: "Prop drilling holmasdan ma'lumot uzatish."},
+        {q: "Theme toggler misol", a: "Provider da qiymat beriladi, useContext bilan o'qiladi."},
+        {q: "Context vs Redux", a: "Kichik holatlar context, katta loyihalar Redux."},
+        {q: "Masala: Theme context yarating (light/dark)", a: "const ThemeCtx = createContext(); <ThemeCtx.Provider value='dark'>"}
+      ],
+      20: [
+        {q: "React Router da BrowserRouter, Routes, Route", a: "Router ilovani o‘rab oladi, Route path va element."},
+        {q: "Link va NavLink farqi", a: "NavLink active class qo‘shadi."},
+        {q: "useParams hook", a: "Dinamik parametrlarni olish, /user/:id => {id}."},
+        {q: "Masala: '/about' va '/contact' sahifalari", a: "<Routes><Route path='/about' element={<About/>} /></Routes>"}
+      ],
+      21: [
+        {q: "React.memo nima?", a: "Props o‘zgarmaganda qayta renderingni oldini oladi."},
+        {q: "useCallback va useMemo farqi", a: "useCallback funksiyani, useMemo qiymatni memoizatsiya qiladi."},
+        {q: "Optimizatsiya qachon kerak?", a: "Katta ro‘yxatlar, og‘ir hisoblar."},
+        {q: "Masala: useCallback bilan click handler yozing", a: "const handle = useCallback(() => {...}, [deps]);"}
+      ],
+      22: [
+        {q: "Custom Hook yaratish qoidalari", a: "'use' prefiksi, boshqa hooklarni chaqirishi mumkin."},
+        {q: "useLocalStorage custom hook", a: "useState va useEffect localStorage bilan sinxron."},
+        {q: "Hook larni top-levelda chaqirish sababi", a: "React hook tartibini saqlash."},
+        {q: "Masala: useLocalStorage hook yozing", a: "function useLocalStorage(key, init) { ... }"}
+      ],
+      23: [
+        {q: "Kompozitsiya vs Inheritance", a: "React kompozitsiyani afzal ko‘radi (children, props)."},
+        {q: "Modal pattern", a: "Portal bilan (ReactDOM.createPortal) va state orqali ko‘rinish."},
+        {q: "Higher-Order Components (HOC)", a: "Komponentni olib, yangi komponent qaytaradi."},
+        {q: "Masala: Portal orqali Modal yarating", a: "ReactDOM.createPortal(<div>Modal</div>, document.body)"}
+      ],
+      24: [
+        {q: "localStorage va sessionStorage farqi", a: "localStorage – muddatsiz, sessionStorage – tab yopilganda o‘chadi."},
+        {q: "JSON.stringify va JSON.parse", a: "Obyektni stringga aylantirish va aksincha."},
+        {q: "Web Storage xavfsizlik muammolari", a: "XSS ga ochiq, muhim ma'lumotlar httpOnly cookie da saqlansin."},
+        {q: "Masala: useLocalStorage bilan dark mode", a: "const [theme, setTheme] = useLocalStorage('theme', 'light');"}
+      ],
+      25: [
+        {q: "React da re-render sabablari", a: "State, props, context o‘zgarishi, parent render."},
+        {q: "Code splitting va lazy loading", a: "React.lazy + Suspense, bundle hajmini kamaytirish."},
+        {q: "Web Vitals: LCP, FID, CLS", a: "LCP (<2.5s), FID (<100ms), CLS (<0.1)."},
+        {q: "Masala: React.lazy bilan Dashboard komponenti", a: "const Dash = React.lazy(()=>import('./Dash'));"}
+      ],
+      26: [
+        {q: "TypeScript da type va interface farqi", a: "interface – extend, type – union, tuple, intersection."},
+        {q: "Generic tiplar", a: "<T> – turli tiplarda ishlaydigan kod."},
+        {q: "Utility types: Partial, Pick, Omit", a: "Partial<T> – hammasi optional."},
+        {q: "Masala: Generic Stack<T> class yozing", a: "class Stack<T> { items: T[] = []; push(t:T){...} }"}
+      ],
+      27: [
+        {q: "REST API metodlari", a: "GET, POST, PUT, DELETE."},
+        {q: "CORS nima?", a: "Boshqa domen so‘rovlarida server tomonidan ruxsat."},
+        {q: "JWT token ishlatish", a: "Authorization: Bearer <token> header."},
+        {q: "Masala: Fetch wrapper yozing (token qo‘shish)", a: "function apiFetch(url, opts) { ... }"}
+      ],
+      28: [
+        {q: "Tailwind CSS utility-first nima?", a: "Class orqali to‘g‘ridan styling."},
+        {q: "Tailwind responsive prefix", a: "sm:, md:, lg: – breakpointlar."},
+        {q: "@apply direktivi", a: "Utility classlarni CSS da qayta ishlatish."},
+        {q: "Masala: Tailwind card (hover, shadow)", a: "<div class='bg-white p-4 rounded-2xl hover:shadow-lg'>...</div>"}
+      ],
+      29: [
+        {q: "Intervyu: == vs === va type coercion", a: "== coercion, === strict."},
+        {q: "Intervyu: Closure real misol", a: "Counter, debounce, modul pattern."},
+        {q: "Intervyu: Event loop va async", a: "Call stack -> Web API -> Task queue."},
+        {q: "Masala: Promise va setTimeout tartibini tushuntirish", a: "console.log('1'); setTimeout(...); Promise.resolve().then(...);"}
+      ],
+      30: [
+        {q: "Portfolio loyihasi qanday bo‘lishi kerak?", a: "Real muammo, clean code, responsive, deploy (Vercel/Netlify)."},
+        {q: "Git workflow: branch va merge", a: "feature -> PR -> main."},
+        {q: "Intervyu jarayonida savollar berish", a: "Kompaniya texnologiyalari, development jarayoni."},
+        {q: "Masala: O‘z react loyihangizni tayyorlang va GitHub ga qo‘ying", a: "npm create vite@latest ... && git init"}
+      ]
+    };
+    
+    // Default generatsiya (agar kun topilmasa)
+    const qsArray = questionBank[day] || [
+      {q: `${theme} bo‘yicha asosiy tushuncha?`, a: "Dars materiallarini takrorlang va kod yozing."},
+      {q: "Amaliy masala yeching", a: "Har kuni kamida 1 ta kod yozishni odat qiling."},
+      {q: "Intervyu savoli", a: "O‘z so‘zlaringiz bilan izohlang."},
+      {q: "Kod masalasi: funksiya yozing", a: "Yechimni o‘zingiz yozib ko‘ring."}
+    ];
+    
+    // Har doim 4 ta savol bo'lsin
+    while(qsArray.length < 4) qsArray.push({q: "Qo‘shimcha mashq", a: "Mavzuni chuqurroq o‘rganing."});
+    
+    return { theme, tag, questions: qsArray.slice(0,4) };
+  };
+  
+  // 30 kunlik to'liq ma'lumotlar
+  const DAYS = [];
+  for(let i=1; i<=30; i++) {
+    DAYS.push(generateFullDayData(i));
+  }
+  
+  // --------------------------- STATE ---------------------------
+  const STORAGE_KEY = "dev30_prep";
+  let state = {
+    startDate: new Date().toDateString(),
+    ratings: {},      // "day_idx" -> 1,2,3 (1=bilmayman,2=o‘rta,3=bilaman)
+    answers: {},      // "day_idx" -> text
+    revealed: {}      // "day_idx" -> boolean
+  };
+  
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved) {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    }
+  } catch(e) {}
+  
+  function persist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+  
+  // current navigation
+  let currentDay = 1;
+  let currentQIndex = 0;
+  
+  // Helper
+  function getTodayDay() {
+    const diff = Math.floor((new Date() - new Date(state.startDate)) / 86400000);
+    return Math.min(Math.max(diff + 1, 1), 30);
+  }
+  
+  function getDayProgress(day) {
+    const total = DAYS[day-1].questions.length;
+    let done = 0;
+    for(let i=0; i<total; i++) {
+      if(state.ratings[`${day}_${i}`]) done++;
+    }
+    return { done, total, percent: total ? Math.floor((done/total)*100) : 0 };
+  }
+  
+  function isDayCompleted(day) {
+    return getDayProgress(day).done === DAYS[day-1].questions.length;
+  }
+  
+  function getStreak() {
+    let streak = 0;
+    const today = getTodayDay();
+    for(let d = today; d >= 1; d--) {
+      if(isDayCompleted(d)) streak++;
+      else break;
+    }
+    return streak;
+  }
+  
+  // UI rendering
+  function renderHome() {
+    const today = getTodayDay();
+    let totalRatings = 0, goodCount = 0, completedDays = 0;
+    for(let d=1; d<=30; d++) {
+      const prog = getDayProgress(d);
+      if(prog.done === prog.total && prog.total>0) completedDays++;
+      for(let i=0; i<DAYS[d-1].questions.length; i++) {
+        const r = state.ratings[`${d}_${i}`];
+        if(r) { totalRatings++; if(r===3) goodCount++; }
+      }
+    }
+    
+    let daysHtml = '';
+    for(let d=1; d<=30; d++) {
+      const day = DAYS[d-1];
+      const prog = getDayProgress(d);
+      const isLocked = d > today;
+      const isToday = d === today;
+      const completed = prog.done === prog.total;
+      daysHtml += `
+        <div class="day-item" style="background:white; border-radius:1rem; padding:1rem; margin-bottom:0.75rem; border:1px solid #e2e8f0; cursor:${isLocked ? 'default' : 'pointer'}; opacity:${isLocked ? 0.5 : 1}" onclick="${isLocked ? '' : `selectDay(${d})`}">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700">${d}-kun: ${day.theme}</span>
+            <span class="topic-badge">${day.tag}</span>
+          </div>
+          <div style="margin-top:8px; font-size:0.8rem; color:#475569">${prog.done}/${prog.total} savol</div>
+          <div class="progress-bar-container" style="margin-top:6px"><div class="progress-fill" style="width:${prog.percent}%"></div></div>
+          ${isToday ? '<div style="margin-top:6px; color:#2563eb; font-size:0.7rem;">🔵 Bugungi kun</div>' : ''}
+          ${completed ? '<div style="margin-top:6px; color:#16a34a; font-size:0.7rem;">✅ Tugallangan</div>' : ''}
+        </div>
+      `;
+    }
+    
+    document.getElementById("app").innerHTML = `
+      <div class="header">
+        <h1>⚡ 30 kunlik Dasturchi Challenge</h1>
+        <div class="sub">Ishga kirish uchun HTML, CSS, JS, React bo'yicha intervyu savollari + kod masalalari</div>
+        <div class="progress-section">
+          <div class="day-badge">🔥 Streak: ${getStreak()} kun</div>
+          <div class="streak-box">📅 ${today}-kun / 30</div>
+          <div class="streak-box">✅ ${completedDays} kun tugallangan</div>
+        </div>
+        <div class="stats-mini" style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap">
+          <div style="background:#eef2ff; padding:6px 14px; border-radius:99px;">📝 Javob berilgan: ${totalRatings}</div>
+          <div style="background:#dcfce7; padding:6px 14px; border-radius:99px;">⭐ Bilaman: ${goodCount}</div>
+        </div>
+      </div>
+      <div style="margin-bottom:1rem;"><button class="primary" onclick="resetProgress()" style="background:#ef4444; color:white;">🔄 Progressni tiklash</button></div>
+      <div id="daysList">${daysHtml}</div>
+      <footer>Har kuni yangi savol va masala. 30 kunda mukammal dasturchi bo‘ling!</footer>
+    `;
+  }
+  
+  function renderLesson() {
+    const dayData = DAYS[currentDay-1];
+    const total = dayData.questions.length;
+    const key = `${currentDay}_${currentQIndex}`;
+    const revealed = state.revealed[key];
+    const rating = state.ratings[key];
+    const prog = getDayProgress(currentDay);
+    
+    let answerBlock = '';
+    if(revealed) {
+      answerBlock = `
+        <div class="answer-content" style="margin-top:12px">
+          <strong>✅ Javob:</strong> ${dayData.questions[currentQIndex].a}
+          <div class="coding-block" style="margin-top:8px"><pre>${escapeHtml(dayData.questions[currentQIndex].a)}</pre></div>
+        </div>
+        <div class="rate-buttons">
+          <button class="rate-btn ${rating===1 ? 'selected-1' : ''}" onclick="rateQuestion(1)">😞 Bilmayman</button>
+          <button class="rate-btn ${rating===2 ? 'selected-2' : ''}" onclick="rateQuestion(2)">🤔 O‘rta</button>
+          <button class="rate-btn ${rating===3 ? 'selected-3' : ''}" onclick="rateQuestion(3)">💪 Bilaman</button>
+        </div>
+      `;
+    }
+    
+    let navButtons = '';
+    if(rating) {
+      if(currentQIndex + 1 < total) {
+        navButtons = `<button class="primary" onclick="nextQuestion()">Keyingi savol →</button>`;
+      } else {
+        const completedAll = getDayProgress(currentDay).done === total;
+        if(completedAll) {
+          navButtons = `<button class="primary" style="background:#16a34a" onclick="finishDayAndGoHome()">🎉 Kunni yakunlash</button>`;
+        } else {
+          navButtons = `<button class="primary" onclick="finishDayAndGoHome()">Kunni tugatish (barcha baholar talab qilinadi)</button>`;
+        }
+      }
+    } else {
+      navButtons = `<span style="font-size:0.8rem; color:#c2410c;">⚠️ Avval “Javobni ko‘rish” tugmasini bosing va o‘zingizni baholang</span>`;
+    }
+    
+    const html = `
+      <div class="header">
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <button onclick="goHome()" style="background:#f1f5f9;">← Bosh sahifa</button>
+          <h2 style="margin:0">${currentDay}-kun: ${dayData.theme} <span class="topic-badge">${dayData.tag}</span></h2>
+        </div>
+        <div class="progress-section" style="margin-top:12px">
+          <div>📊 ${prog.done}/${prog.total} savol baholangan</div>
+          <div class="progress-bar-container"><div class="progress-fill" style="width:${prog.percent}%"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="question-text">❓ ${currentQIndex+1}. ${dayData.questions[currentQIndex].q}</div>
+        <textarea id="userAnswer" rows="3" placeholder="Javobingizni yozing (ixtiyoriy)..." style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin:12px 0">${escapeHtml(state.answers[key] || '')}</textarea>
+        <div class="btn-row">
+          <button class="answer-btn" onclick="toggleReveal()">${revealed ? 'Javobni yashirish' : '📖 Javobni ko‘rish'}</button>
+        </div>
+        ${answerBlock}
+        <div style="margin-top:24px">${navButtons}</div>
+      </div>
+    `;
+    document.getElementById("app").innerHTML = html;
+    const ta = document.getElementById("userAnswer");
+    if(ta) ta.addEventListener("input", (e) => {
+      state.answers[key] = e.target.value;
+      persist();
+    });
+  }
+  
+  // global functions
+  window.selectDay = function(day) {
+    currentDay = day;
+    currentQIndex = 0;
+    renderLesson();
+  };
+  window.goHome = function() { renderHome(); };
+  window.nextQuestion = function() {
+    if(currentQIndex + 1 < DAYS[currentDay-1].questions.length) {
+      currentQIndex++;
+      renderLesson();
+    }
+  };
+  window.toggleReveal = function() {
+    const key = `${currentDay}_${currentQIndex}`;
+    state.revealed[key] = !state.revealed[key];
+    persist();
+    renderLesson();
+  };
+  window.rateQuestion = function(val) {
+    const key = `${currentDay}_${currentQIndex}`;
+    state.ratings[key] = val;
+    persist();
+    renderLesson();
+  };
+  window.finishDayAndGoHome = function() {
+    const total = DAYS[currentDay-1].questions.length;
+    let allRated = true;
+    for(let i=0; i<total; i++) {
+      if(!state.ratings[`${currentDay}_${i}`]) allRated = false;
+    }
+    if(!allRated) {
+      alert("⚠️ Barcha savollarga baho berishingiz kerak (Bilaman / O‘rta / Bilmayman). Har bir savolning javobini ko‘rib baholang!");
+      return;
+    }
+    alert(`✅ ${currentDay}-kun muvaffaqiyatli yakunlandi! Ertangi kunga tayyor bo‘ling.`);
+    renderHome();
+  };
+  window.resetProgress = function() {
+    if(confirm("Barcha ma'lumotlar o‘chiriladi. Boshlang‘ich kundan boshlab yangilansinmi?")) {
+      state = {
+        startDate: new Date().toDateString(),
+        ratings: {},
+        answers: {},
+        revealed: {}
+      };
+      persist();
+      currentDay = getTodayDay();
+      currentQIndex = 0;
+      renderHome();
+    }
+  };
+  
+  function escapeHtml(str) { return String(str).replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+  
+  // initial
+  renderHome();
+</script>
+</body>
+</html>
